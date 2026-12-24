@@ -1,0 +1,174 @@
+{
+    "accessTokenLifespan": 300,
+    "bruteForceProtected": true,
+    "clients": [
+        {
+            "attributes": {
+                "pkce.code.challenge.method": "S256",
+                "post.logout.redirect.uris": "http://localhost:3000/*##http://localhost:5173/*"
+            },
+            "bearerOnly": false,
+            "clientId": "tribune-web",
+            "defaultClientScopes": [
+                "openid",
+                "profile",
+                "email",
+                "roles"
+            ],
+            "description": "Client public du navigateur : Authorization Code + PKCE (S256), aucun secret.",
+            "directAccessGrantsEnabled": false,
+            "enabled": true,
+            "frontchannelLogout": true,
+            "implicitFlowEnabled": false,
+            "name": "La Tribune des Absents \u2014 application web (public, PKCE)",
+            "optionalClientScopes": [
+                "offline_access"
+            ],
+            "protocol": "openid-connect",
+            "publicClient": true,
+            "redirectUris": [
+                "http://localhost:3000/*",
+                "http://localhost:5173/*",
+                "http://localhost:8081/*"
+            ],
+            "serviceAccountsEnabled": false,
+            "standardFlowEnabled": true,
+            "webOrigins": [
+                "http://localhost:3000",
+                "http://localhost:5173",
+                "http://localhost:8081"
+            ]
+        },
+        {
+            "attributes": {},
+            "bearerOnly": false,
+            "clientId": "tribune-api",
+            "defaultClientScopes": [
+                "openid",
+                "profile",
+                "email",
+                "roles"
+            ],
+            "description": "Client confidentiel c\u00f4t\u00e9 serveur : introspection des jetons et compte de service. Secret CHANGE-ME \u00e0 remplacer.",
+            "directAccessGrantsEnabled": false,
+            "enabled": true,
+            "frontchannelLogout": false,
+            "implicitFlowEnabled": false,
+            "name": "La Tribune des Absents \u2014 API (confidentiel)",
+            "optionalClientScopes": [],
+            "protocol": "openid-connect",
+            "publicClient": false,
+            "redirectUris": [],
+            "secret": "CHANGE-ME-secret-tribune-api",
+            "serviceAccountsEnabled": true,
+            "standardFlowEnabled": false,
+            "webOrigins": []
+        }
+    ],
+    "defaultRoles": [
+        "supporter"
+    ],
+    "displayName": "La Tribune des Absents (fan, non officiel)",
+    "duplicateEmailsAllowed": false,
+    "editUsernameAllowed": false,
+    "enabled": true,
+    "failureFactor": 5,
+    "loginWithEmailAllowed": true,
+    "maxFailureWaitSeconds": 900,
+    "offlineSessionIdleTimeout": 2592000,
+    "permanentLockout": false,
+    "realm": "tribune-des-absents",
+    "registrationAllowed": true,
+    "registrationEmailAsUsername": false,
+    "resetPasswordAllowed": true,
+    "roles": {
+        "realm": [
+            {
+                "clientRole": false,
+                "composite": false,
+                "description": "Supporter absent : prend une place, d\u00e9pose un souvenir, chante.",
+                "name": "supporter"
+            },
+            {
+                "clientRole": false,
+                "composite": true,
+                "composites": {
+                    "realm": [
+                        "supporter"
+                    ]
+                },
+                "description": "Mod\u00e9ration : valider/retirer places et souvenirs, traiter les signalements.",
+                "name": "moderateur"
+            },
+            {
+                "clientRole": false,
+                "composite": true,
+                "composites": {
+                    "realm": [
+                        "moderateur"
+                    ]
+                },
+                "description": "Administration de la tribune (r\u00f4les, configuration).",
+                "name": "admin"
+            }
+        ]
+    },
+    "ssoSessionIdleTimeout": 1800,
+    "ssoSessionMaxLifespan": 36000,
+    "users": [
+        {
+            "credentials": [
+                {
+                    "temporary": true,
+                    "type": "password",
+                    "value": "CHANGE-ME-supporter-demo"
+                }
+            ],
+            "email": "supporter.demo@example.invalid",
+            "emailVerified": true,
+            "enabled": true,
+            "firstName": "Supporter",
+            "lastName": "D\u00e9mo",
+            "realmRoles": [
+                "supporter"
+            ],
+            "username": "supporter.demo"
+        },
+        {
+            "credentials": [
+                {
+                    "temporary": true,
+                    "type": "password",
+                    "value": "CHANGE-ME-moderateur-demo"
+                }
+            ],
+            "email": "moderateur.demo@example.invalid",
+            "emailVerified": true,
+            "enabled": true,
+            "firstName": "Mod\u00e9rateur",
+            "lastName": "D\u00e9mo",
+            "realmRoles": [
+                "moderateur"
+            ],
+            "username": "moderateur.demo"
+        },
+        {
+            "credentials": [
+                {
+                    "temporary": true,
+                    "type": "password",
+                    "value": "CHANGE-ME-admin-demo"
+                }
+            ],
+            "email": "admin.demo@example.invalid",
+            "emailVerified": true,
+            "enabled": true,
+            "firstName": "Admin",
+            "lastName": "D\u00e9mo",
+            "realmRoles": [
+                "admin"
+            ],
+            "username": "admin.demo"
+        }
+    ]
+}

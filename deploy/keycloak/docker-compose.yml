@@ -1,0 +1,38 @@
+# La Tribune des Absents — Keycloak de laboratoire (projet de fan non officiel)
+#
+# Lancement (sur une machine avec Docker) :
+#   cd deploy/keycloak
+#   docker compose up
+# Puis : http://localhost:8080  (console d'administration Keycloak)
+#
+# ⚠️ Laboratoire uniquement :
+# - `start-dev` n'est PAS un mode de production (pas de TLS, base H2 éphémère).
+# - Tous les secrets ci-dessous sont des valeurs CHANGE-ME à remplacer.
+# - Le realm est importé depuis tribune-des-absents-realm.json au démarrage.
+#   L'import ne s'applique qu'à un realm absent : pour réimporter après
+#   modification du JSON, supprimer le volume / le conteneur puis relancer.
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    container_name: tribune-keycloak
+    command:
+      - start-dev
+      - --import-realm
+    environment:
+      # Administrateur de la console Keycloak (à changer avant tout usage réel)
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: "CHANGE-ME-admin-keycloak"
+      KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME_STRICT: "false"
+    ports:
+      - "8080:8080"
+    volumes:
+      # Le fichier de realm est déposé dans le dossier d'import de Keycloak.
+      - ./tribune-des-absents-realm.json:/opt/keycloak/data/import/tribune-des-absents-realm.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080 && echo -e 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q '200' <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
