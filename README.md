@@ -42,11 +42,39 @@ C'est mon métier, et c'est le cœur du projet :
 - [x] Site de supporter [Paris Est Magique](https://venoth-paris-est-magique.lovable.app/) : chant en cinq strophes, carte supporter.
 - [x] Première version interactive de la Tribune des Absents : tribune siège par siège, place n°1, carte supporter, chant synchronisé avec vague de lumière, capsule de souvenirs.
 - [x] Dossier PDF détaillé du concept et de ma recherche d'alternance (dans ce dépôt).
-- [ ] Comptes supporters avec Keycloak/OIDC, rôles et modération.
-- [ ] Détecteur anti-faux billets / fausses boutiques pour supporters.
-- [ ] Démo VENOTH appliquée à un agent IA d'assistance supporters.
+- [x] Comptes supporters avec Keycloak/OIDC, rôles et modération *(modules v2 de laboratoire, voir ci-dessous)*.
+- [x] Détecteur anti-faux billets / fausses boutiques pour supporters *(module v2, voir ci-dessous)*.
+- [x] Démo VENOTH appliquée à un agent IA d'assistance supporters *(module v2, voir ci-dessous)*.
 - [ ] Soirs de match en direct : chant synchronisé en temps réel, tribune qui s'illumine.
 - [ ] Version multilingue pour les supporters du monde entier.
+
+## Modules v2 (code, laboratoire)
+
+Trois modules en Python (bibliothèque standard uniquement, aucune dépendance), avec leurs tests. Honnêteté d'abord : ce sont des **prototypes de laboratoire**, pas un système en production. En particulier, **aucun vrai Keycloak n'a été exécuté** dans l'environnement de construction (Docker indisponible) : la configuration est prête à lancer et le client OIDC est testé contre un faux serveur HTTP local.
+
+| Module | Contenu |
+|---|---|
+| **Keycloak / OIDC** | `deploy/keycloak/docker-compose.yml` + realm `tribune-des-absents` importable (clients `tribune-web` public PKCE S256 et `tribune-api` confidentiel, rôles `supporter`/`moderateur`/`admin`, utilisateurs de démo `CHANGE-ME`), client Python `tribune/keycloak.py` (découverte OIDC, introspection de jetons, rôles depuis les claims, garde de modération), documentation [`docs/KEYCLOAK.md`](docs/KEYCLOAK.md) |
+| **Détecteur anti-arnaques** | `tribune/detecteur.py` : moteur de règles « vérifie avant d'acheter » — typosquatting et homoglyphes face à `psg.fr` / `billetterie.psg.fr` / `boutique.psg.fr`, officiel en sous-domaine trompeur, TLD risqués, signaux textuels d'arnaque FR/EN ; score 0–100, verdict et raisons détaillées. Heuristique, pas une garantie |
+| **Démo VENOTH supporters** | `tribune/demo_venoth_supporters.py` : agent IA d'assistance encadré par les lois VENOTH (identité non humaine, intention humaine signée, donnée contaminée ≠ instruction, capacités minimales, approbation humaine pour le sensible, journal chaîné, kill switch). Scénario : un e-mail piégé ordonnant un remboursement frauduleux et l'exfiltration des e-mails des supporters est **bloqué** ; la tâche légitime est autorisée |
+
+```bash
+# Détecteur : vérifier un lien avant d'acheter
+python3 -m tribune.detecteur https://billetterie.psg.fr
+python3 -m tribune.detecteur https://psg.fr.billets-arnaque.com \
+    --texte "URGENT places garanties -70%, payez par virement !"
+
+# Démo VENOTH (agent IA d'assistance supporters)
+python3 -m tribune.demo_venoth_supporters
+
+# Keycloak de laboratoire (sur une machine avec Docker)
+cd deploy/keycloak && docker compose up
+
+# Tests (45 tests, bibliothèque standard)
+python3 -m unittest discover -s tests -v
+```
+
+Limites assumées des modules v2 : Keycloak en mode `start-dev` (pas de TLS, base éphémère) à lancer pour la première fois sur une machine avec Docker ; le client Python valide les jetons par introspection et ne vérifie pas de signature JWT en local ; le détecteur est un moteur de règles qui peut se tromper dans les deux sens ; la démo VENOTH est une réimplémentation minimale et autonome du protocole, sans vrai système métier derrière (aucun remboursement réel n'y est implémenté).
 
 ## Qui je suis, et ce que je cherche
 
