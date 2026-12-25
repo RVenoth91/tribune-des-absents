@@ -1,9 +1,22 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-venoth-white.png">
+    <img src="assets/logo-venoth.png" alt="Logo personnel de Venoth RAJASEKARAN" width="160">
+  </picture>
+</p>
+
 # 🔴🔵 La Tribune des Absents
+
+<p align="center">
+  <a href="https://github.com/RVenoth91/tribune-des-absents/actions/workflows/tests.yml"><img src="https://github.com/RVenoth91/tribune-des-absents/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+</p>
 
 > **La première tribune virtuelle pour les supporters qui ne peuvent pas aller au stade.**
 > Par **Venoth RAJASEKARAN**, supporter depuis toujours, dont la tribune a toujours été la télévision, chez lui et chez son grand-père.
+>
+> **Version 3** — Paris Est Protégé (bouclier anti-arnaques), statistiques de la tribune, logo personnel, intégration continue et dossier PDF en français **et** en anglais. Détail : [`docs/V3.md`](docs/V3.md).
 
-> ⚠️ **Projet de fan non officiel, non affilié au Paris Saint-Germain.** Ce projet est une création personnelle d'un supporter. Il n'utilise aucun logo officiel et ne prétend représenter ni le club, ni ses joueurs, ni ses partenaires.
+> ⚠️ **Projet de fan non officiel, non affilié au Paris Saint-Germain.** Ce projet est une création personnelle d'un supporter. Il n'utilise aucun logo officiel du club — le logo ci-dessus est le logo personnel de Venoth — et ne prétend représenter ni le club, ni ses joueurs, ni ses partenaires.
 
 ---
 
@@ -37,6 +50,16 @@ C'est mon métier, et c'est le cœur du projet :
 - **Anti-arnaques supporters** : détection des faux sites de billetterie et fausses boutiques, dans l'esprit de mon projet [YARA Phishing Rules](https://github.com/RVenoth91/yara-phishing-rules) : « vérifie avant d'acheter ».
 - **Agents IA encadrés** : si un agent IA assiste les supporters, il ne doit jamais posséder l'identité d'un humain ni transformer une donnée non fiable en instruction. C'est le rôle de mon **[Protocole VENOTH](https://github.com/RVenoth91/venoth-protocol)** (Verified Execution for Non-human Operators with Taint-tracking and Human intent) : intention humaine signée, capacités éphémères limitées, provenance des données, simulation avant action sensible, reçus signés et révocation.
 
+## Nouveautés v3
+
+Détail complet dans [`docs/V3.md`](docs/V3.md).
+
+- 🛡️ **Paris Est Protégé** — « Paris est magique » est le chant, Paris Est Protégé est le bouclier : le parcours anti-arnaques de la tribune, qui regroupe le détecteur « vérifie avant d'acheter » (faux billets, fausses boutiques), les comptes Keycloak/OIDC à rôles et la démo du Protocole VENOTH pour l'agent IA d'assistance supporters.
+- 📊 **Statistiques de la tribune** — les chiffres des absents en un coup d'œil dans l'espace web : sièges occupés sur 240, villes et pays déclarés, langues de l'interface (FR/EN/ES/PT/AR/tamoul), souvenirs déposés. Rendre visibles les invisibles, sans collecter de donnée personnelle sensible.
+- 🎨 **Logo personnel** — mon logo rejoint le dépôt ([`assets/logo-venoth.png`](assets/logo-venoth.png) pour fonds clairs, [`assets/logo-venoth-white.png`](assets/logo-venoth-white.png) pour fonds sombres, fond transparent) et s'affiche en haut de ce README selon votre thème clair/sombre. C'est mon logo, pas celui du club.
+- ✅ **Intégration continue** — les 45 tests unittest tournent automatiquement à chaque push et pull request sur `main` via GitHub Actions ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)) ; le badge en haut de cette page affiche leur état réel.
+- 📄 **Dossier PDF v3, FR + EN** — le dossier complet mis à jour en version 3 en français, et désormais aussi en anglais pour les recruteurs et supporters non francophones (liens plus bas).
+
 ## Feuille de route
 
 - [x] Site de supporter [Paris Est Magique](https://venoth-paris-est-magique.lovable.app/) : chant en cinq strophes, carte supporter.
@@ -45,8 +68,10 @@ C'est mon métier, et c'est le cœur du projet :
 - [x] Comptes supporters avec Keycloak/OIDC, rôles et modération *(modules v2 de laboratoire, voir ci-dessous)*.
 - [x] Détecteur anti-faux billets / fausses boutiques pour supporters *(module v2, voir ci-dessous)*.
 - [x] Démo VENOTH appliquée à un agent IA d'assistance supporters *(module v2, voir ci-dessous)*.
-- [ ] Soirs de match en direct : chant synchronisé en temps réel, tribune qui s'illumine.
-- [ ] Version multilingue pour les supporters du monde entier.
+- [x] Soirs de match : mode match, chant synchronisé, tribune qui s'illumine *(v2, quasi temps réel — voir limites)*.
+- [x] Version multilingue pour les supporters du monde entier *(v2 : FR/EN/ES/PT/AR/tamoul, textes principaux)*.
+- [x] **v3** : Paris Est Protégé, statistiques de la tribune, logo personnel, CI GitHub Actions (45 tests à chaque push/PR), dossier PDF v3 FR + EN.
+- [ ] Vrai Keycloak exécuté et testé sur une machine avec Docker, puis hébergement réel de la tribune.
 
 ## Modules v2 (code, laboratoire)
 
@@ -70,7 +95,8 @@ python3 -m tribune.demo_venoth_supporters
 # Keycloak de laboratoire (sur une machine avec Docker)
 cd deploy/keycloak && docker compose up
 
-# Tests (45 tests, bibliothèque standard)
+# Tests (45 tests, bibliothèque standard — aussi lancés par la CI
+# GitHub Actions à chaque push/PR sur main, voir le badge en haut)
 python3 -m unittest discover -s tests -v
 ```
 
@@ -96,10 +122,19 @@ Je suis **disponible dès maintenant** pour une **PMSMP** (immersion), un **CDD*
 
 Ce projet est ma preuve de travail : le cœur d'un supporter, plus la rigueur d'un technicien cybersécurité. Si vous êtes recruteur, RH, ou responsable digital/sécurité d'un club ou d'une entreprise, je serais honoré d'échanger.
 
-📄 Le dossier complet est dans ce dépôt : **[La Tribune des Absents — dossier PDF](docs/tribune-des-absents-dossier.pdf)** et **[documentation du concept](docs/concept.md)**.
+📄 Le dossier complet est dans ce dépôt, en **version 3** : **🇫🇷 [dossier PDF en français](docs/tribune-des-absents-dossier.pdf)** · **🇬🇧 [dossier PDF en anglais](docs/tribune-des-absents-dossier-en.pdf)** · [documentation du concept](docs/concept.md) · [nouveautés v3](docs/V3.md) · [nouveautés v2](docs/V2.md).
 
 ## Honnêteté
 
-Ce projet est un prototype de fan, construit avec l'assistance d'une IA et assumé comme tel. Il ne promet ni célébrité, ni alternance garantie. Il prouve une chose : un supporter invisible peut construire, pour tous les autres supporters invisibles, la tribune qu'on ne leur a jamais donnée — et la protéger.
+Ce projet est un prototype de fan, construit avec l'assistance d'une IA et assumé comme tel. Il ne promet ni célébrité, ni alternance garantie. Ses limites, dites clairement :
 
-*Paris est magique. Et désormais, les absents ont leur tribune.* 🔴🔵
+- **Non officiel** : aucune affiliation avec le Paris Saint-Germain, aucun logo officiel du club, aucun contact avec le club au sujet de ce projet.
+- **Keycloak de laboratoire** : aucun vrai Keycloak n'a été exécuté dans l'environnement de construction (Docker indisponible) ; configuration `start-dev` prête à lancer, client OIDC testé contre un faux serveur HTTP local.
+- **Détecteur heuristique** : Paris Est Protégé repose sur des règles ; il peut se tromper dans les deux sens et ne remplace pas la vigilance.
+- **Démo VENOTH simulée** : aucun système métier réel derrière (aucun remboursement réel n'y est implémenté).
+- **Chant quasi synchronisé** : pas de temps réel garanti entre supporters ; traductions des textes principaux seulement.
+- **Statistiques du prototype** : elles portent sur les places déclarées dans la tribune virtuelle, pas sur une audience réelle mesurée.
+
+Il prouve une chose : un supporter invisible peut construire, pour tous les autres supporters invisibles, la tribune qu'on ne leur a jamais donnée — et la protéger.
+
+*Paris est magique. Paris est protégé. Et désormais, les absents ont leur tribune.* 🔴🔵
